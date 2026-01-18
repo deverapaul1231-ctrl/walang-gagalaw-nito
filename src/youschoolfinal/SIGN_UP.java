@@ -36,7 +36,7 @@ public class SIGN_UP extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        txtPin1 = new javax.swing.JPasswordField();
+        conpas = new javax.swing.JPasswordField();
         jLabel11 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
 
@@ -128,25 +128,25 @@ public class SIGN_UP extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Felix Titling", 0, 12)); // NOI18N
         jLabel3.setText("confirmation password");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(610, 320, 260, 15);
+        jLabel3.setBounds(610, 320, 260, 16);
 
         jLabel6.setFont(new java.awt.Font("Felix Titling", 0, 12)); // NOI18N
         jLabel6.setText("PIN");
         getContentPane().add(jLabel6);
-        jLabel6.setBounds(610, 370, 90, 15);
+        jLabel6.setBounds(610, 370, 90, 16);
 
         jLabel8.setFont(new java.awt.Font("Felix Titling", 0, 12)); // NOI18N
         jLabel8.setText("Password");
         getContentPane().add(jLabel8);
-        jLabel8.setBounds(610, 250, 80, 15);
+        jLabel8.setBounds(610, 250, 80, 16);
 
-        txtPin1.addActionListener(new java.awt.event.ActionListener() {
+        conpas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtPin1ActionPerformed(evt);
+                conpasActionPerformed(evt);
             }
         });
-        getContentPane().add(txtPin1);
-        txtPin1.setBounds(610, 340, 320, 30);
+        getContentPane().add(conpas);
+        conpas.setBounds(610, 340, 320, 30);
 
         jLabel11.setText("Already have an Account?");
         getContentPane().add(jLabel11);
@@ -175,48 +175,83 @@ public class SIGN_UP extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPinActionPerformed
 
     private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
-    String username = txtUsername.getText();
-        String password = txtPassword.getText();
-        String PIN = txtPin.getText();
+ String username = txtUsername.getText();
+String password = txtPassword.getText();
+String PIN = txtPin.getText();
+String pas = conpas.getText();
 
-        // Check if fields are empty
-        if(username.isEmpty() || password.isEmpty() || PIN.isEmpty()){
-            JOptionPane.showMessageDialog(this, "All fields are required!");
-            return;
-        }
+// 1. Check if all fields are empty
+if (username.isEmpty() || password.isEmpty() || PIN.isEmpty() || pas.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "All fields are required!");
+    return;
+}
 
-        try {
-            Class.forName("com.mysql.jdbc.Driver");
-            Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/youschool", "root", "");
+// 2. Validate Password Match
+if (!password.equals(pas)) {
+    JOptionPane.showMessageDialog(this, "Passwords do not match! Please try again.");
+    conpas.setText(""); 
+    conpas.requestFocus(); 
+    return; 
+}
 
-            // Insert into database
-            String sql = "INSERT INTO accounts (USERNAME, PASSWORD, PIN) VALUES (?, ?, ?)";
+// 3. Database Operations
+Connection con = null;
+try {
+    Class.forName("com.mysql.jdbc.Driver");
+    con = DriverManager.getConnection("jdbc:mysql://localhost:3306/youschool", "root", "");
+    
+    // Use Transaction to ensure all tables update together
+    con.setAutoCommit(false);
 
-            PreparedStatement pst = con.prepareStatement(sql);
-            pst.setString(1, username);
-            pst.setString(2, password);
-            pst.setString(3, PIN);
+    // --- Table 1: accounts ---
+    PreparedStatement pst = con.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, PIN) VALUES (?, ?, ?)");
+    pst.setString(1, username);
+    pst.setString(2, password);
+    pst.setString(3, PIN);
+    pst.executeUpdate();
 
-            pst.executeUpdate();
+    // --- Table 2: quiz (Setting initial score to 0) ---
+    PreparedStatement pst2 = con.prepareStatement("INSERT INTO quiz (USERNAME) VALUES (?)");
+    pst2.setString(1, username);
+   
+    pst2.executeUpdate();
 
-            JOptionPane.showMessageDialog(this, "ACCOUNT CREATED SUCCESSFULLY!");
+    // --- Table 3: identification (Setting initial score to 0) ---
+    PreparedStatement pst3 = con.prepareStatement("INSERT INTO identification (USERNAME) VALUES (?)");
+    pst3.setString(1, username);
+    
+    pst3.executeUpdate();
 
-            // Go back to login page
-            NewJFrame1 login = new NewJFrame1();
-            login.setVisible(true);
-            this.dispose();
+    // --- Table 4: true or false (Note the backticks and initial score) ---
+    PreparedStatement pst4 = con.prepareStatement("INSERT INTO `true or false` (USERNAME) VALUES (?)");
+    pst4.setString(1, username);
+    
+    pst4.executeUpdate();
 
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-                "ERROR: " + e.getMessage() +
-                "\n\nPossible Cause: PIN already exists.");
-        }
+    // Commit changes
+    con.commit();
+    JOptionPane.showMessageDialog(this, "ACCOUNT CREATED SUCCESSFULLY!");
+
+    // Redirect to login
+    NewJFrame1 login = new NewJFrame1();
+    login.setVisible(true);
+    this.dispose();
+
+} catch (Exception e) {
+    // If something fails, try to undo changes
+    try { if (con != null) con.rollback(); } catch (Exception ex) { ex.printStackTrace(); }
+    
+    JOptionPane.showMessageDialog(this, "ERROR: " + e.getMessage());
+    e.printStackTrace();
+} finally {
+    // Ensure connection is always closed
+    try { if (con != null) con.close(); } catch (Exception ex) { ex.printStackTrace(); }
+}
     }//GEN-LAST:event_button2ActionPerformed
 
-    private void txtPin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPin1ActionPerformed
+    private void conpasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_conpasActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtPin1ActionPerformed
+    }//GEN-LAST:event_conpasActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
     NewJFrame1 home = new NewJFrame1();
@@ -262,6 +297,7 @@ public class SIGN_UP extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private java.awt.Button button2;
+    private javax.swing.JPasswordField conpas;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -275,7 +311,6 @@ public class SIGN_UP extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JPasswordField txtPin;
-    private javax.swing.JPasswordField txtPin1;
     private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
 }

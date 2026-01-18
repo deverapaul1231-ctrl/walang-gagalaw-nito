@@ -1,6 +1,12 @@
 package youschoolfinal;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import javax.swing.BoxLayout;
+import javax.swing.JOptionPane;
+import net.proteanit.sql.DbUtils;
 
 
 public class LOGINPAGE extends javax.swing.JFrame {
@@ -9,13 +15,20 @@ public class LOGINPAGE extends javax.swing.JFrame {
     public LOGINPAGE() {
         initComponents();
         setTitle("YouSchool");
-        
+        hideExtraButtons();
+        sd();
+       
+ 
  
     }
       public LOGINPAGE(String username) {
         initComponents();
         jLabel1.setText("Welcome " + username);
-        
+        hideExtraButtons();
+        sd();
+       
+          
+ 
     }
 
  
@@ -44,16 +57,19 @@ public class LOGINPAGE extends javax.swing.JFrame {
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel9 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
-        button4 = new java.awt.Button();
-        button5 = new java.awt.Button();
-        button7 = new java.awt.Button();
-        button6 = new java.awt.Button();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
         jPanel19 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
+        jButton13 = new javax.swing.JButton();
+        MC = new javax.swing.JButton();
+        jButton14 = new javax.swing.JButton();
+        jPanel31 = new javax.swing.JPanel();
+        jPanel32 = new javax.swing.JPanel();
+        jLabel9 = new javax.swing.JLabel();
+        button7 = new java.awt.Button();
+        button5 = new java.awt.Button();
+        jLabel12 = new javax.swing.JLabel();
+        button4 = new java.awt.Button();
+        jLabel11 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         jPanel12 = new javax.swing.JPanel();
         jPanel14 = new javax.swing.JPanel();
@@ -96,12 +112,32 @@ public class LOGINPAGE extends javax.swing.JFrame {
         jPanel26 = new javax.swing.JPanel();
         jLabel19 = new javax.swing.JLabel();
         jButton10 = new javax.swing.JButton();
-        jToggleButton1 = new javax.swing.JToggleButton();
-        jToggleButton4 = new javax.swing.JToggleButton();
-        jToggleButton5 = new javax.swing.JToggleButton();
+        jPanel29 = new javax.swing.JPanel();
+        jPanel30 = new javax.swing.JPanel();
+        jLabel20 = new javax.swing.JLabel();
+        jButton11 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jPanel33 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        jPanel34 = new javax.swing.JPanel();
+        jLabel21 = new javax.swing.JLabel();
+        jButton12 = new javax.swing.JButton();
+        jPanel35 = new javax.swing.JPanel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        jTable3 = new javax.swing.JTable();
+        jPanel36 = new javax.swing.JPanel();
+        jLabel22 = new javax.swing.JLabel();
+        jButton15 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
+        jToggleButton2 = new javax.swing.JToggleButton();
+        jRadioButton1 = new javax.swing.JRadioButton();
+        jButton16 = new javax.swing.JButton();
+        jButton17 = new javax.swing.JButton();
+        jButton18 = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -141,10 +177,12 @@ public class LOGINPAGE extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Goudy Stout", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 10, 290, 30));
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 290, 30));
 
         jPanel5.setBackground(new java.awt.Color(10, 51, 72));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jTextField1.setText("Search only for board");
         jPanel5.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 10, 490, 30));
 
         jButton4.addActionListener(new java.awt.event.ActionListener() {
@@ -167,27 +205,44 @@ public class LOGINPAGE extends javax.swing.JFrame {
         jPanel13.setBackground(new java.awt.Color(255, 255, 255));
         jPanel13.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        button4.setBackground(new java.awt.Color(0, 51, 204));
-        button4.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        button4.setForeground(new java.awt.Color(255, 255, 255));
-        button4.setLabel("Multiple Choice");
-        button4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                button4ActionPerformed(evt);
-            }
-        });
-        jPanel13.add(button4, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, 240, -1));
+        jPanel19.setBackground(new java.awt.Color(10, 51, 72));
+        jPanel19.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        button5.setBackground(new java.awt.Color(0, 51, 204));
-        button5.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        button5.setForeground(new java.awt.Color(255, 255, 255));
-        button5.setLabel("True or False");
-        button5.addActionListener(new java.awt.event.ActionListener() {
+        jLabel13.setFont(new java.awt.Font("Felix Titling", 1, 36)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel13.setText("Quiz");
+        jPanel19.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+
+        jButton13.setText("Identification");
+        jButton13.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                button5ActionPerformed(evt);
+                jButton13ActionPerformed(evt);
             }
         });
-        jPanel13.add(button5, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 210, 240, -1));
+        jPanel19.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 20, 132, -1));
+
+        MC.setText("MultipleChoice");
+        MC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MCActionPerformed(evt);
+            }
+        });
+        jPanel19.add(MC, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 20, 112, -1));
+
+        jButton14.setText("True or False");
+        jButton14.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton14ActionPerformed(evt);
+            }
+        });
+        jPanel19.add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 20, 163, -1));
+
+        jPanel13.add(jPanel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 920, 50));
+
+        jPanel31.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel31.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/ident.jpg"))); // NOI18N
 
         button7.setBackground(new java.awt.Color(0, 51, 204));
         button7.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
@@ -198,55 +253,82 @@ public class LOGINPAGE extends javax.swing.JFrame {
                 button7ActionPerformed(evt);
             }
         });
-        jPanel13.add(button7, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 440, 240, -1));
 
-        button6.setBackground(new java.awt.Color(0, 51, 204));
-        button6.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        button6.setForeground(new java.awt.Color(255, 255, 255));
-        button6.setLabel("Coding");
-        button6.addActionListener(new java.awt.event.ActionListener() {
+        button5.setBackground(new java.awt.Color(0, 51, 204));
+        button5.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        button5.setForeground(new java.awt.Color(255, 255, 255));
+        button5.setLabel("True or False");
+        button5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                button6ActionPerformed(evt);
+                button5ActionPerformed(evt);
             }
         });
-        jPanel13.add(button6, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 440, 240, -1));
-
-        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/mul.jpg"))); // NOI18N
-        jPanel13.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 70, -1, 140));
-
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/ident.jpg"))); // NOI18N
-        jPanel13.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 310, -1, -1));
-
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/code.jpg"))); // NOI18N
-        jPanel13.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 290, -1, 150));
 
         jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/tf.jpg"))); // NOI18N
-        jPanel13.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 80, -1, 140));
 
-        jPanel19.setBackground(new java.awt.Color(10, 51, 72));
+        button4.setBackground(new java.awt.Color(0, 51, 204));
+        button4.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        button4.setForeground(new java.awt.Color(255, 255, 255));
+        button4.setLabel("Multiple Choice");
+        button4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                button4ActionPerformed(evt);
+            }
+        });
 
-        jLabel13.setFont(new java.awt.Font("Felix Titling", 1, 36)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel13.setText("Quiz");
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/mul.jpg"))); // NOI18N
 
-        javax.swing.GroupLayout jPanel19Layout = new javax.swing.GroupLayout(jPanel19);
-        jPanel19.setLayout(jPanel19Layout);
-        jPanel19Layout.setHorizontalGroup(
-            jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel19Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel13)
-                .addGap(0, 0, 0))
+        javax.swing.GroupLayout jPanel32Layout = new javax.swing.GroupLayout(jPanel32);
+        jPanel32.setLayout(jPanel32Layout);
+        jPanel32Layout.setHorizontalGroup(
+            jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel32Layout.createSequentialGroup()
+                .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(jPanel32Layout.createSequentialGroup()
+                        .addGap(323, 323, 323)
+                        .addComponent(button7, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel32Layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(button4, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel11))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel9)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
+                .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel32Layout.createSequentialGroup()
+                        .addComponent(button5, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(40, 40, 40))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel32Layout.createSequentialGroup()
+                        .addComponent(jLabel12)
+                        .addGap(32, 32, 32))))
         );
-        jPanel19Layout.setVerticalGroup(
-            jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel19Layout.createSequentialGroup()
-                .addComponent(jLabel13)
-                .addGap(0, 3, Short.MAX_VALUE))
+        jPanel32Layout.setVerticalGroup(
+            jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel32Layout.createSequentialGroup()
+                .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel32Layout.createSequentialGroup()
+                        .addGap(154, 154, 154)
+                        .addComponent(jLabel9))
+                    .addGroup(jPanel32Layout.createSequentialGroup()
+                        .addGap(81, 81, 81)
+                        .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel32Layout.createSequentialGroup()
+                                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(2, 2, 2)
+                                .addComponent(button4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel32Layout.createSequentialGroup()
+                                .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(1, 1, 1)
+                                .addComponent(button5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(2, 2, 2)
+                .addComponent(button7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(182, Short.MAX_VALUE))
         );
 
-        jPanel13.add(jPanel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 920, 50));
+        jPanel31.add(jPanel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 500));
+
+        jPanel13.add(jPanel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 910, 500));
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
@@ -256,9 +338,9 @@ public class LOGINPAGE extends javax.swing.JFrame {
         );
         jPanel9Layout.setVerticalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel9Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel9Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, 577, Short.MAX_VALUE))
+                .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, 561, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("quiz", jPanel9);
@@ -300,7 +382,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, 577, Short.MAX_VALUE))
+                .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, 561, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("settings", jPanel10);
@@ -321,17 +403,17 @@ public class LOGINPAGE extends javax.swing.JFrame {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addComponent(jLabel5)
-                .addContainerGap(817, Short.MAX_VALUE))
+                .addGap(0, 0, 0))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addComponent(jLabel5)
-                .addGap(0, 3, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jTabbedPanel.add(jPanel4);
-        jPanel4.setBounds(-20, 0, 940, 50);
+        jPanel4.setBounds(-20, 0, 930, 47);
 
         jButton8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/quarter 1.png"))); // NOI18N
         jButton8.setText("jButton8");
@@ -394,7 +476,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTabbedPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 577, Short.MAX_VALUE))
+                .addComponent(jTabbedPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 561, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("java", jPanel7);
@@ -477,7 +559,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, 577, Short.MAX_VALUE))
+                .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, 561, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("mul", jPanel8);
@@ -497,7 +579,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
             .addGroup(jPanel22Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel16)
-                .addContainerGap(725, Short.MAX_VALUE))
+                .addContainerGap(664, Short.MAX_VALUE))
         );
         jPanel22Layout.setVerticalGroup(
             jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -530,7 +612,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
                 .addComponent(jPanel22, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton3)
-                .addContainerGap(498, Short.MAX_VALUE))
+                .addContainerGap(482, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("TOF", jPanel16);
@@ -550,7 +632,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
             .addGroup(jPanel20Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel14)
-                .addContainerGap(736, Short.MAX_VALUE))
+                .addContainerGap(675, Short.MAX_VALUE))
         );
         jPanel20Layout.setVerticalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -583,7 +665,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
                 .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jButton5)
-                .addContainerGap(486, Short.MAX_VALUE))
+                .addContainerGap(470, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("iden", jPanel17);
@@ -603,13 +685,13 @@ public class LOGINPAGE extends javax.swing.JFrame {
             .addGroup(jPanel21Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel15)
-                .addContainerGap(834, Short.MAX_VALUE))
+                .addContainerGap(773, Short.MAX_VALUE))
         );
         jPanel21Layout.setVerticalGroup(
             jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel21Layout.createSequentialGroup()
                 .addComponent(jLabel15)
-                .addGap(0, 3, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jButton6.setText("Back");
@@ -636,7 +718,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
                 .addComponent(jPanel21, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton6)
-                .addContainerGap(493, Short.MAX_VALUE))
+                .addContainerGap(480, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("coding", jPanel18);
@@ -659,7 +741,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Yu Gothic UI Light", 3, 14)); // NOI18N
         jTextArea1.setRows(5);
-        jTextArea1.setText("Learn Java \n\nJava is Popular Programming language. Java is used to develop mobile apps,web apps,desktop apps,games and much more.\n\nLearn Background \n\nHistory:\nJava was created in 1991-By James Gosling et al. of Sun microsystems Initially called Oak in horror of the tree outsides\nGosling's window,its name was changed in Java because there was already a language called Oak.\n\nJava\n\nJava was originally developed to create platform independent language for consumer electic devices like toasters and\nrefrigerators. One of the first Java project was handheld remote control called Star7.\n\nGet Started\n\nDefinition\nConsole- This were you type in commands\nExample are Terminal (linux)MSDOS command prompt (WINDOWS)\nText Editor - Example: Notepad,Wordpad,Vi\nIntegrated Development Environment or IDE- a programming environment\nintegrated into a software apllications that provides a GUI builder, a text or code editor, \na compiler and/or interpreter and a debugger. \n\n\nMy Java Program\n\n1. public class Hello {\n2.\n3.    /**\n4.    * My first Java program\n5.     */\n6.    public static void main(String[] args) {\n7.     System.out.println(\"Hello world\"); // prints the string \"Hello world\" on screen\n8.     }  \n9.      }\n \n  NOTE-\n-This will be demonstrated by the teacher \n-Environment used; Ubuntu Dapper\n-For windows environment Reffer to Appendix B in your student manual \n\nTEXT EDITOR AND CONSOLE\n\nConsole: This is where you type in commands like Terminal (Linux), MSDOS Command Prompt(Windows).\n\n Text Editor: Simply like Notepad,Wordpad,Vi,etc.\n\nUse:\nStep 1: Start the Text Editor\nTo launch it in Linux, click on Menu → Accessories → Text Editor.\nStep 2: Open Terminal\nTo open it in Linux, click on Menu → System Tools → Terminal.\nStep 3: Write the Source Code\nType your Java program's source code in the Text Editor.\nStep 4: Save the Program\n- Filename:  Hello.java \n- Folder name:  MYJAVAPROGRAMS \n- Click the File menu on the menubar and select Save to open the dialog box. If the  MYJAVAPROGRAMS  folder does not exist, create it first.\nStep 5: Compile the Program\n- Switch to the Terminal window and navigate to the  MYJAVAPROGRAMS  folder where the program was saved.\n- To compile, enter the command:  javac [filename] \n- For this example, type:  javac Hello.java \nDuring compilation, a  [filename].class  file (here,  Hello.class ) is created – this contains the Java bytecode.\nStep 6: Run the Program\n- To execute, enter the command:  java [filename without extension] \n- For this example, type:  java Hello \nThe program will display its output (e.g., \"Hello world!\") on the screen.\n \n 3)Errors\nA.Syntax Errors: Errors that violate the grammatical rules of a programming language (often typing mistakes), preventing the code from being compiled or interpreted at all.For examples misspelled commands,forgetting a semi-colon at the end of a statement,etc.\n\n[image 1]\nThe first example code misses a semi-colon after System.out.println(“Hello world”),the red circle highlights where the semi-colon should be.\n\n\nB. Runtime Errors: This occur after the code has successfully compiled/run, they happen when the program encounters unexpected conditions during execution.These errors cause the program to crash or behave unpredictably.\n\n4).Java Netbeans\n\nNetBeans is a powerful, user-friendly integrated development environment (IDE) designed for building applications in Java and other languages. It’s a go-to tool for beginners and professionals alike, streamlining everything from project setup to code testing and deployment.\n\nUsing Netbeans to Java\n \nStep 1: Run NetBeans\nTwo ways to run NetBeans:\n\n- Through command-line using terminal\n- By just clicking on the shortcut button found on the menu\nTo run NetBeans using command-line\n\n- Open terminal (see steps on how to run terminal in the previous discussion), and type: netbeans\nThe second way to run NetBeans\n\n- Click on shortcut on the desktop\n \nStep 2: Make a project\nTo make a project, click on File-> New Project\nAfter doing this, a New Project dialog will appear\nOn the right pane of the project dialog, click on Java Application and click on the NEXT button\nA New Application dialog will appear. Edit the Project Name part and type in \"HelloApplication”\nNow try to change the Application Location, by clicking on the BROWSE button\nA Select Project Location dialog will then appear. Double-click on the root folder.\nThe contents of the root folder are then displayed. Now double-click on the MYJAVAAPROGRAMS folder and click on the OPEN button\nFinally, on the Create Main Class textfield, type in Hello as the main class' name, and then click on the FINISH button\n\n \nStep 3: Type in your program\n[Image]\n > Now, try to modify the code generated by NetBeans.\nIgnore the other parts of the program for now, as we will explain the details of the code later.\nInsert the code\n\nSystem.out.println(\"Hello world!\");\nafter the statement.\n//TODO code application logic here.\n \nStep 4: Compile your program\nTo compile your program, just click on Build -> Build Main Project\nIf there are no errors in your program, you will see a build successful message on the output window\n\n\nStep 5: Run your program\nTo run your program, click on Run-> Run Main Project\nThe output of your program is displayed in the output window\n\n\n5)Java Comments\n \nComments are an essential part of Java programming, they are human-readable notes embedded within code that serve to explain its purpose, logic, or functionality. Importantly, comments are ignored by the Java compiler, so they do not impact the program's execution or performance. Java supports three distinct types of comments, each designed for different documentation needs, as outlined below.\n\n 3 Types:\n \n1. C++-Style (Single-Line) Comments\nStart with  // \nEverything after  //  on the same line is a comment\nExample:  // This is a single-line comment \n\n\n2. C-Style (Multi-Line) Comments\nStart with  /*  and end with  */ \nCan span across multiple lines\nExample:\n\n /* This is a multi-line comment   that covers two lines */ \n\n3. Special Javadoc Comments\nStart with  /**  and end with  */ \nUsed to generate HTML documentation for your code\nCan include tags like  @author  or  @version  for extra info\nExample:\n\n`/**\n This generates HTML docs\n- @author Maria\n- @version 1.0\n*/`\n\n\n6)Java Statement,Block\n\nJava Statements\n \nA statement is one or more lines of code terminated by a semicolon ( ; ). It represents a single complete instruction for the program to execute.\n \nExample:\n  \n// Single-line statement\nSystem.out.println(\"Hello world\");\n\n// Statement spanning multiple lines (still ends with a semicolon)\nint total = 5 \n            + 3 \n            - 1;\n \n \nJava Blocks\n \nA block is one or more statements bounded by opening  {  and closing  }  curly braces, which groups them into a single logical unit. Key points:\n \nBlocks can be nested indefinitely.\nAny amount of whitespace (spaces, tabs, newlines) is allowed between elements.\n\n \nExample:\n  \n// A block defining the main method (groups multiple statements)\npublic static void main(String[] args) {\n    System.out.println(\"Hello\");\n    System.out.println(\"world\");\n    \n    // Nested block inside the main method\n    {\n        int number = 10;\n        System.out.println(\"Nested block number: \" + number);\n    }\n}\n \n \nJava Statements and Blocks Coding Guidelines\n \n1. Placement of opening curly brace: You can place it either in line with the statement, or on the next line – both styles are acceptable as long as consistency is maintained.\n \nExamples:\n  \n// Style 1: Opening brace in line with the statement\npublic static void main(String[] args) {\n    System.out.println(\"Brace in line\");\n}\n\n// Style 2: Opening brace on the next line\npublic static void main(String[] args)\n{\n    System.out.println(\"Brace on new line\");\n}\n \n \n2. Indentation: Always indent statements inside a block to improve readability (typically 4 spaces or 1 tab per indent level).\n \nExample:\n \njava\n  \npublic static void main(String[] args) {\n    // Indented 1 level inside main block\n    System.out.println(\"Hello\");\n    if (5 > 3) {\n        // Indented 2 levels inside the if block\n        System.out.println(\"Condition is true\");\n        int value = 20;\n    }\n}\n\n\n7)Java Identifier\n \nIdentifiers are tokens that represent names of variables, methods, classes, packages, and other program elements.\nExamples:  Hello ,  main ,  System ,  out ,  age ,  calculateTotal \n \nTake note:\nJava identifiers are case-sensitive – meaning  Hello ,  hello , and  HELLO  are treated as three distinct identifiers.\n \nJava Identifier Rules\n \n1. Must begin with a letter (lowercase  a-z  or uppercase  A-Z ), an underscore ( _ ), or a dollar sign ( $ ). Subsequent characters can include letters, digits ( 0-9 ), underscores, or dollar signs.\n2. Cannot use Java keywords (reserved words with predefined meanings) like  class ,  public ,  void ,  int , or  if .\n \n \nJava Identifiers Coding Guidelines\n \n1. Class names: Capitalize the first letter of the name. For multi-word names, capitalize the first letter of each subsequent word (PascalCase).\nExample:  Student ,  CarModel ,  ThisIsAnExampleOfClassName \n2. Method and variable names: Start with a lowercase letter. For multi-word names, capitalize the first letter of each subsequent word (camelCase).\nExample:  studentAge ,  calculateAverage ,  thisIsAnExampleOfMethodName \n3. Multi-word identifiers: Use capital letters to mark the start of each new word (except the first word) – applies to both camelCase and PascalCase as above.\nExample:  charArray ,  fileNumber ,  ClassName \n4. Avoid starting with underscores: Refrain from using identifiers like  _read  or  _write  unless following specific coding conventions for special use cases.\n\n8)Java Keywords\n\nJava Keywords:\nKeywords are predefined identifiers reserved by Java for a specific purpose.\nYou cannot use keywords as names for your variables, classes, methods ... etc.\nThe next line contains the list of the Java Keywords.\n\n \nJava Keywords\n \n     \nabstract            continue           for              new             switch \nassert**             default           goto*        package     synchronized \nboolean                  do                 if              private             this \nbreak                 double      implements  protected         throw \nbyte                     else             import           public           throws \ncase                  enum***    instanceof        return         transient \ncatch                extends             int               short               try \nchar                     final          interface          static             void \nclass                   finally             long            strictfp****   volatile \nconst*                float              native            super             while\n*not used    **added in 1.2    ***added in 1.4.     ****added in 5.0\n\n\n9)Java Literals\n\nJava Literals\n \nLiterals are tokens that do not change or are constant.\n\nThe different types of literals in Java are:\n^ Integer Literals\n^ Floating-Point Literals\n^ Boolean Literals\n^ Character Literals\n^ String Literals\n \nJava Literals: Integer\n \nInteger literals come in different formats:\n\n- decimal (base 10)\n- hexadecimal (base 16)\n- octal (base 😎\n\nSpecial Notations in using integer literals in our programs:\n\n- Decimal\n^ No special notation\n^ example: 12\n- Hexadecimal\n^ Preceded by 0 or 0X\n^ example: 0xC\n- Octal\n^ Precede by 0\n^ example: 014\n \nJava Literals: Floating Point\n \nRepresents decimals with fractional parts\n\nExample: 3.1416\nCan be expressed in standard or scientific notation\n\nExample: 583.45 (standard), 5.8345e2 (scientific)\n \nJava Literals: Boolean\n \nBoolean literals have only two values, true or false.\n\n \n\nJava Literals: Character\n \nCharacter Literals represent single Unicode characters.\nUnicode character\n\n- a 16-bit character set that replaces the 8-bit ASCII character set.\n- Unicode allows the inclusion of symbols and special characters from other languages.\nTo use a character literal, enclose the character in single quote delimiters.\n\n\nFor example\n- the letter a, is represented as 'a'.\n- special characters such as a newline character, a backslash is used followed by the character code. For example, '\\n' for the newline character, '\\r' for the carriage return, '\\b' for backspace.\n \nJava Literals: String\n \nString literals represent multiple characters and are enclosed by double quotes.\nAn example of a string literal is, \"Hello World\".\n \nPrimitive Data Types\n● The Java programming language defines eight primitive data types.\n – boolean (for logical) – char (for textual) – byte – short – int –\n long (integral) – double – float (floating point).\n\nPrimitive Data Types: Logical-boolean \n● A boolean data type represents two states: true and false.\n● An example is, boolean result = true;  \n● The example shown above, declares a variable named result as boolean\ntype and assigns it a value of true.\n\nPrimitive Data Types: Textual-char \n● A character data type (char), represents a single Unicode character. \n● It must have its literal enclosed in single quotes(’ ’). \n● For example, ‘a’  //The letter a  ‘\\t’ //A tab  \n● To represent special characters like ' (single quotes) or \" \n(double quotes), use the escape character \\. For example, '\\'' //for single\n quotes '\\\"' //for double quotes\n\nPrimitive Data Types: Textual-char \n● Although, String is not a primitive data type (it is a Class), we will \njust introduce String in this section. \n● A String represents a data type that contains multiple characters. \nIt is not a primitive data type, it is a class. \n● It has its literal enclosed in double quotes(“”). \n● For example, String message=“Hello world!”; \n\nPrimitive Data Types: Integral – byte, short, int & long \n● Integral data types in Java uses three forms – decimal, \noctal or hexadecimal. \n● Examples are,  2  //The decimal value 2  077 \n//The leading 0 indicates an octal value  0xBACC //The leading 0x indicates\n a hex value \n● Integral types has int as default data type. \n● You can define its long value by appending the letter l or L. \n● For example:    \n\nPrimitive Data Types: Integral – byte, short, int & long\n ● Integral data type have the following ranges:\n\n\n---------------------------------------------------------\n| Integer Length | Name or Type | Range                |\n---------------------------------------------------------\n| 8 bits         | byte         | -2^7  to  2^7 - 1    |\n| 16 bits        | short        | -2^15 to  2^15 - 1   |\n| 32 bits        | int          | -2^31 to  2^31 - 1   |\n| 64 bits        | long         | -2^63 to  2^63 - 1   | \n\nPrimitive Data Types: Integral – byte, short, int & long \n● Coding Guidelines: – In defining a long value, a lowercase L is not \nrecommended because it is hard to distinguish from the digit 1.\n\nPrimitive Data Types: Floating Point – float and double \n● Floating point types has double as default data type. \n● Floating-point literal includes either a decimal point or one of the \nfollowing,  E or e //(add exponential value) F or f //(float)  D or d \n//(double)  \n● Examples are, 3.14  //A simple floating-point value\n(a double) 6.02E23    //A large floating-point value  2.718F   \n //A simple float size value  123.4E+306D//A large double value with \nredundant D\n\nPrimitive Data Types: Floating Point – float and double \n● Floating-point data types have the following ranges:\n---------------------------------------------------------\n| Float Length | Name or Type | Range                |\n---------------------------------------------------------\n| 32 bits      | float        | -2^31 to  2^31 - 1   |\n| 64 bits      | double       | -2^63 to  2^63 - 1   |\n---------------------------------------------------------    \n\n\nVariables\n● A variable is an item of data used to store the state of objects. \n● A variable has a: – data type \n● The data type indicates the type of value that the variable can hold. \n● The variable name must follow rules for identifiers.\n\nDeclaring and Initializing Variables \n● Declare a variable as follows: <data type>  <name> [=initial value];\n● Note: Values enclosed in <> are required values, while those values in \n[] are optional.\n\nDeclaring and Initializing Variables: Sample Program \n1 public class VariableSamples{     \n2 public static void main( String[] args ){        \n3 //declare a data type with variable name         \n4 // result and boolean data type         \n5 boolean result;          \n6 \n7 //declare a data type with variable name         \n8 // option and char data type         \n9 char option;          \n10 option = 'C'; //assign 'C' to option         \n11 \n12 //declare a data type with variable name         \n13 //grade, double data type and initialized          \n14 //to 0.0         \n15 double grade = 0.0;      \n16 } \n17 }  \n\nDeclaring and Initializing Variables: Coding Guidelines \n1. It always good to initialize your variables as you declare them. \n2. Use descriptive names for your variables. Like for example, \nif you want to have a variable that contains a grade\nfor a student, name it as, grade and not just some random letters you\nchoose.\n3. Declare one variable per line of code. For example, the variable \ndeclarations,double exam=0; double quiz=10; double grade = 0;   \nis preferred over the declaration, double exam=0, quiz=10, grade=0; \n\nOutputting Variable Data\n● In order to output the value of a certain variable, we can use \nthe following commands: \nSystem.out.println()  \nSystem.out.print()\n\nOutputting Variable Data: Sample Program \n1 public class OutputVariable { \n2     public static void main( String[] args ){ \n3         int value = 10; \n4         char x; \n5         x = ‘A’; \n6 \n7         System.out.println( value );\n8         System.out.println( “The value of x=“ + x ); \n9     } \n10 } The program will output the following text on screen:\n\n  10 The value of x=A    \n\n\nSystem.out.println()  vs. System.out.print() \n● System.out.println() – Appends a newline at the end of the data output\n● System.out.print() – Does not append newline at the end of the data \noutput\n\nSystem.out.println()  vs. System.out.print() Examples\nProgram 1:\nSystem.out.print(“Hello”);\nSystem.out.print(“World”);\noutput: HelloWorld\n\n\nProgram 2:\nSystem.out.println(“Hello”); \nSystem.out.println(“World”);\nOutput: Hello\n        World\n\nReference Variables vs. Primitive Variables \n● Two types of variables in Java: – Primitive Variables\n–Reference Variables\n● Primitive Variables – variables with primitive data types.\n– stores data in the actual memory location of where the variable is\n● Reference Variables – variables that stores the address in the memory \nlocation– points to another memory location where the actual data is \n– When you declare a variable of a certain class, you are actually\ndeclaring a reference variable to the object with that certain class.\n\nExample\n● Suppose we have two variables with data types int and String.\n int num = 10; String name = \"Hello\"  \n\n\nOperators\n● Different types of operators: – arithmetic operators \n– relational operators – logical operators – conditional operators\n● These operators follow a certain kind of precedence so that the \ncompiler will know which operator to evaluate first in case multiple \noperators are used in one statement.\n\nArithmetic Operators\n---------------------------------------------------------\n| Operator | Use        | Description                     |\n---------------------------------------------------------\n| +        | op1 + op2  | Adds op1 and op2                |\n| *        | op1 * op2  | Multiplies op1 by op2           |\n| /        | op1 / op2  | Divides op1 by op2              |\n| %        | op1 % op2  | Computes the remainder of       |\n|          |            | dividing op1 by op2             |\n| -        | op1 - op2  | Subtracts op2 from op1          |\n--------------------------------------------------------- \n\nArithmetic Operators: Sample Program \n1 public class ArithmeticDemo  { \n2     public static void main(String[] args){ \n3          //a few numbers \n4          int i = 37; \n5          int j = 42; \n6          double x = 27.475;\n7          double y = 7.22;\n8          System.out.println(\"Variable values...\"); \n9          System.out.println(\"    i = \" + i); \n10         System.out.println(\"    j = \" + j);\n11         System.out.println(\"    x = \" + x); \n12         System.out.println(\"    y = \" + y); \n           System.out.println(\"Adding...\"); \n13         System.out.println(\"    i + j = \" + (i + j)); \n14         System.out.println(\"    x + y = \" + (x + y));\n\n\nArithmetic Operators: Sample Program \n15         //subtracting numbers \n16          System.out.println(\"Subtracting...\"); \n17          System.out.println(\"    i - j = \" + (i – j)); \n18          System.out.println(\"    x - y = \" + (x – y)); \n19 \n20          //multiplying numbers \n21          System.out.println(\"Multiplying...\");\n22          System.out.println(\"    i * j = \" + (i * j)); \n23          System.out.println(\"    x * y = \" + (x * y)); \n24 \n25         //dividing numbers \n26          System.out.println(\"Dividing...\"); \n27          System.out.println(\"    i / j = \" + (i / j)); \n28          System.out.println(\"    x / y = \" + (x / y));\n\nArithmetic Operators: Sample Program\n29       //computing the remainder resulting from dividing \n30 // numbers \n31       System.out.println(\"Computing the remainder...\"); \n32       System.out.println(\"    i % j = \" + (i % j)); \n33       System.out.println(\"    x % y = \" + (x % y)); \n34 \n       //mixing types \n36       System.out.println(\"Mixing types...\"); \n37       System.out.println(\"    j + y = \" + (j + y)); \n38       System.out.println(\"    i * x = \" + (i * x)); \n39    }  \n40}  \n\nArithmetic Operators: Sample Program Output Variable values...     \n i = 37      j = 42      x = 27.475      y = 7.22  Adding...    \n i + j = 79      x + y = 34.695  Subtracting...    \n i - j = -5      x - y = 20.255  Multiplying...    \n i * j = 1554      x * y = 198.37  Dividing...    \n i / j = 0      x / y = 3.8054  Computing the remainder...   \n i % j = 37      x % y = 5.815  Mixing types...    \n j + y = 49.22      i * x = 1016.58\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        jTextArea1.setText("\nLearn Java \n\nJava is Popular Programming language. Java is used to develop mobile apps,web apps,desktop apps,games and much more.\n\nLearn Background \n\nHistory:\nJava was created in 1991-By James Gosling et al. of Sun microsystems Initially called Oak in horror of the tree outsides\nGosling's window,its name was changed in Java because there was already a language called Oak.\n\nJava\n\nJava was originally developed to create platform independent language for consumer electic devices like toasters and\nrefrigerators. One of the first Java project was handheld remote control called Star7.\n\nGet Started\n\nDefinition\nConsole- This were you type in commands\nExample are Terminal (linux)MSDOS command prompt (WINDOWS)\nText Editor - Example: Notepad,Wordpad,Vi\nIntegrated Development Environment or IDE- a programming environment\nintegrated into a software apllications that provides a GUI builder, a text or code editor, \na compiler and/or interpreter and a debugger. \n\n\nMy Java Program\n\n1. public class Hello {\n2.\n3.    /**\n4.    * My first Java program\n5.     */\n6.    public static void main(String[] args) {\n7.     System.out.println(\"Hello world\"); // prints the string \"Hello world\" on screen\n8.     }  \n9.      }\n \n  NOTE-\n-This will be demonstrated by the teacher \n-Environment used; Ubuntu Dapper\n-For windows environment Reffer to Appendix B in your student manual \n\nTEXT EDITOR AND CONSOLE\n\nConsole: This is where you type in commands like Terminal (Linux), MSDOS Command Prompt(Windows).\n\n Text Editor: Simply like Notepad,Wordpad,Vi,etc.\n\nUse:\nStep 1: Start the Text Editor\nTo launch it in Linux, click on Menu → Accessories → Text Editor.\nStep 2: Open Terminal\nTo open it in Linux, click on Menu → System Tools → Terminal.\nStep 3: Write the Source Code\nType your Java program's source code in the Text Editor.\nStep 4: Save the Program\n- Filename:  Hello.java \n- Folder name:  MYJAVAPROGRAMS \n- Click the File menu on the menubar and select Save to open the dialog box. If the  MYJAVAPROGRAMS  folder does not exist, create it first.\nStep 5: Compile the Program\n- Switch to the Terminal window and navigate to the  MYJAVAPROGRAMS  folder where the program was saved.\n- To compile, enter the command:  javac [filename] \n- For this example, type:  javac Hello.java \nDuring compilation, a  [filename].class  file (here,  Hello.class ) is created – this contains the Java bytecode.\nStep 6: Run the Program\n- To execute, enter the command:  java [filename without extension] \n- For this example, type:  java Hello \nThe program will display its output (e.g., \"Hello world!\") on the screen.\n \n 3)Errors\nA.Syntax Errors: Errors that violate the grammatical rules of a programming language (often typing mistakes), preventing the code from being compiled or interpreted at all.For examples misspelled commands,forgetting a semi-colon at the end of a statement,etc.\n\n[image 1]\nThe first example code misses a semi-colon after System.out.println(“Hello world”),the red circle highlights where the semi-colon should be.\n\n\nB. Runtime Errors: This occur after the code has successfully compiled/run, they happen when the program encounters unexpected conditions during execution.These errors cause the program to crash or behave unpredictably.\n\n4).Java Netbeans\n\nNetBeans is a powerful, user-friendly integrated development environment (IDE) designed for building applications in Java and other languages. It’s a go-to tool for beginners and professionals alike, streamlining everything from project setup to code testing and deployment.\n\nUsing Netbeans to Java\n \nStep 1: Run NetBeans\nTwo ways to run NetBeans:\n\n- Through command-line using terminal\n- By just clicking on the shortcut button found on the menu\nTo run NetBeans using command-line\n\n- Open terminal (see steps on how to run terminal in the previous discussion), and type: netbeans\nThe second way to run NetBeans\n\n- Click on shortcut on the desktop\n \nStep 2: Make a project\nTo make a project, click on File-> New Project\nAfter doing this, a New Project dialog will appear\nOn the right pane of the project dialog, click on Java Application and click on the NEXT button\nA New Application dialog will appear. Edit the Project Name part and type in \"HelloApplication”\nNow try to change the Application Location, by clicking on the BROWSE button\nA Select Project Location dialog will then appear. Double-click on the root folder.\nThe contents of the root folder are then displayed. Now double-click on the MYJAVAAPROGRAMS folder and click on the OPEN button\nFinally, on the Create Main Class textfield, type in Hello as the main class' name, and then click on the FINISH button\n\n \nStep 3: Type in your program\n[Image]\n > Now, try to modify the code generated by NetBeans.\nIgnore the other parts of the program for now, as we will explain the details of the code later.\nInsert the code\n\nSystem.out.println(\"Hello world!\");\nafter the statement.\n//TODO code application logic here.\n \nStep 4: Compile your program\nTo compile your program, just click on Build -> Build Main Project\nIf there are no errors in your program, you will see a build successful message on the output window\n\n\nStep 5: Run your program\nTo run your program, click on Run-> Run Main Project\nThe output of your program is displayed in the output window\n\n\n5)Java Comments\n \nComments are an essential part of Java programming, they are human-readable notes embedded within code that serve to explain its purpose, logic, or functionality. Importantly, comments are ignored by the Java compiler, so they do not impact the program's execution or performance. Java supports three distinct types of comments, each designed for different documentation needs, as outlined below.\n\n 3 Types:\n \n1. C++-Style (Single-Line) Comments\nStart with  // \nEverything after  //  on the same line is a comment\nExample:  // This is a single-line comment \n\n\n2. C-Style (Multi-Line) Comments\nStart with  /*  and end with  */ \nCan span across multiple lines\nExample:\n\n /* This is a multi-line comment   that covers two lines */ \n\n3. Special Javadoc Comments\nStart with  /**  and end with  */ \nUsed to generate HTML documentation for your code\nCan include tags like  @author  or  @version  for extra info\nExample:\n\n`/**\n This generates HTML docs\n- @author Maria\n- @version 1.0\n*/`\n\n\n6)Java Statement,Block\n\nJava Statements\n \nA statement is one or more lines of code terminated by a semicolon ( ; ). It represents a single complete instruction for the program to execute.\n \nExample:\n  \n// Single-line statement\nSystem.out.println(\"Hello world\");\n\n// Statement spanning multiple lines (still ends with a semicolon)\nint total = 5 \n            + 3 \n            - 1;\n \n \nJava Blocks\n \nA block is one or more statements bounded by opening  {  and closing  }  curly braces, which groups them into a single logical unit. Key points:\n \nBlocks can be nested indefinitely.\nAny amount of whitespace (spaces, tabs, newlines) is allowed between elements.\n\n \nExample:\n  \n// A block defining the main method (groups multiple statements)\npublic static void main(String[] args) {\n    System.out.println(\"Hello\");\n    System.out.println(\"world\");\n    \n    // Nested block inside the main method\n    {\n        int number = 10;\n        System.out.println(\"Nested block number: \" + number);\n    }\n}\n \n \nJava Statements and Blocks Coding Guidelines\n \n1. Placement of opening curly brace: You can place it either in line with the statement, or on the next line – both styles are acceptable as long as consistency is maintained.\n \nExamples:\n  \n// Style 1: Opening brace in line with the statement\npublic static void main(String[] args) {\n    System.out.println(\"Brace in line\");\n}\n\n// Style 2: Opening brace on the next line\npublic static void main(String[] args)\n{\n    System.out.println(\"Brace on new line\");\n}\n \n \n2. Indentation: Always indent statements inside a block to improve readability (typically 4 spaces or 1 tab per indent level).\n \nExample:\n \njava\n  \npublic static void main(String[] args) {\n    // Indented 1 level inside main block\n    System.out.println(\"Hello\");\n    if (5 > 3) {\n        // Indented 2 levels inside the if block\n        System.out.println(\"Condition is true\");\n        int value = 20;\n    }\n}\n\n\n7)Java Identifier\n \nIdentifiers are tokens that represent names of variables, methods, classes, packages, and other program elements.\nExamples:  Hello ,  main ,  System ,  out ,  age ,  calculateTotal \n \nTake note:\nJava identifiers are case-sensitive – meaning  Hello ,  hello , and  HELLO  are treated as three distinct identifiers.\n \nJava Identifier Rules\n \n1. Must begin with a letter (lowercase  a-z  or uppercase  A-Z ), an underscore ( _ ), or a dollar sign ( $ ). Subsequent characters can include letters, digits ( 0-9 ), underscores, or dollar signs.\n2. Cannot use Java keywords (reserved words with predefined meanings) like  class ,  public ,  void ,  int , or  if .\n \n \nJava Identifiers Coding Guidelines\n \n1. Class names: Capitalize the first letter of the name. For multi-word names, capitalize the first letter of each subsequent word (PascalCase).\nExample:  Student ,  CarModel ,  ThisIsAnExampleOfClassName \n2. Method and variable names: Start with a lowercase letter. For multi-word names, capitalize the first letter of each subsequent word (camelCase).\nExample:  studentAge ,  calculateAverage ,  thisIsAnExampleOfMethodName \n3. Multi-word identifiers: Use capital letters to mark the start of each new word (except the first word) – applies to both camelCase and PascalCase as above.\nExample:  charArray ,  fileNumber ,  ClassName \n4. Avoid starting with underscores: Refrain from using identifiers like  _read  or  _write  unless following specific coding conventions for special use cases.\n\n8)Java Keywords\n\nJava Keywords:\nKeywords are predefined identifiers reserved by Java for a specific purpose.\nYou cannot use keywords as names for your variables, classes, methods ... etc.\nThe next line contains the list of the Java Keywords.\n\n \nJava Keywords\n \n     \nabstract            continue           for              new             switch \nassert**             default           goto*        package     synchronized \nboolean                  do                 if              private             this \nbreak                 double      implements  protected         throw \nbyte                     else             import           public           throws \ncase                  enum***    instanceof        return         transient \ncatch                extends             int               short               try \nchar                     final          interface          static             void \nclass                   finally             long            strictfp****   volatile \nconst*                float              native            super             while\n*not used    **added in 1.2    ***added in 1.4.     ****added in 5.0\n\n\n9)Java Literals\n\nJava Literals\n \nLiterals are tokens that do not change or are constant.\n\nThe different types of literals in Java are:\n^ Integer Literals\n^ Floating-Point Literals\n^ Boolean Literals\n^ Character Literals\n^ String Literals\n \nJava Literals: Integer\n \nInteger literals come in different formats:\n\n- decimal (base 10)\n- hexadecimal (base 16)\n- octal (base 😎\n\nSpecial Notations in using integer literals in our programs:\n\n- Decimal\n^ No special notation\n^ example: 12\n- Hexadecimal\n^ Preceded by 0 or 0X\n^ example: 0xC\n- Octal\n^ Precede by 0\n^ example: 014\n \nJava Literals: Floating Point\n \nRepresents decimals with fractional parts\n\nExample: 3.1416\nCan be expressed in standard or scientific notation\n\nExample: 583.45 (standard), 5.8345e2 (scientific)\n \nJava Literals: Boolean\n \nBoolean literals have only two values, true or false.\n\n \n\nJava Literals: Character\n \nCharacter Literals represent single Unicode characters.\nUnicode character\n\n- a 16-bit character set that replaces the 8-bit ASCII character set.\n- Unicode allows the inclusion of symbols and special characters from other languages.\nTo use a character literal, enclose the character in single quote delimiters.\n\n\nFor example\n- the letter a, is represented as 'a'.\n- special characters such as a newline character, a backslash is used followed by the character code. For example, '\\n' for the newline character, '\\r' for the carriage return, '\\b' for backspace.\n \nJava Literals: String\n \nString literals represent multiple characters and are enclosed by double quotes.\nAn example of a string literal is, \"Hello World\".\n \nPrimitive Data Types\n● The Java programming language defines eight primitive data types.\n – boolean (for logical) – char (for textual) – byte – short – int –\n long (integral) – double – float (floating point).\n\nPrimitive Data Types: Logical-boolean \n● A boolean data type represents two states: true and false.\n● An example is, boolean result = true;  \n● The example shown above, declares a variable named result as boolean\ntype and assigns it a value of true.\n\nPrimitive Data Types: Textual-char \n● A character data type (char), represents a single Unicode character. \n● It must have its literal enclosed in single quotes(’ ’). \n● For example, ‘a’  //The letter a  ‘\\t’ //A tab  \n● To represent special characters like ' (single quotes) or \" \n(double quotes), use the escape character \\. For example, '\\'' //for single\n quotes '\\\"' //for double quotes\n\nPrimitive Data Types: Textual-char \n● Although, String is not a primitive data type (it is a Class), we will \njust introduce String in this section. \n● A String represents a data type that contains multiple characters. \nIt is not a primitive data type, it is a class. \n● It has its literal enclosed in double quotes(“”). \n● For example, String message=“Hello world!”; \n\nPrimitive Data Types: Integral – byte, short, int & long \n● Integral data types in Java uses three forms – decimal, \noctal or hexadecimal. \n● Examples are,  2  //The decimal value 2  077 \n//The leading 0 indicates an octal value  0xBACC //The leading 0x indicates\n a hex value \n● Integral types has int as default data type. \n● You can define its long value by appending the letter l or L. \n● For example:    \n\nPrimitive Data Types: Integral – byte, short, int & long\n ● Integral data type have the following ranges:\n\n\n---------------------------------------------------------\n| Integer Length | Name or Type | Range                |\n---------------------------------------------------------\n| 8 bits         | byte         | -2^7  to  2^7 - 1    |\n| 16 bits        | short        | -2^15 to  2^15 - 1   |\n| 32 bits        | int          | -2^31 to  2^31 - 1   |\n| 64 bits        | long         | -2^63 to  2^63 - 1   | \n\nPrimitive Data Types: Integral – byte, short, int & long \n● Coding Guidelines: – In defining a long value, a lowercase L is not \nrecommended because it is hard to distinguish from the digit 1.\n\nPrimitive Data Types: Floating Point – float and double \n● Floating point types has double as default data type. \n● Floating-point literal includes either a decimal point or one of the \nfollowing,  E or e //(add exponential value) F or f //(float)  D or d \n//(double)  \n● Examples are, 3.14  //A simple floating-point value\n(a double) 6.02E23    //A large floating-point value  2.718F   \n //A simple float size value  123.4E+306D//A large double value with \nredundant D\n\nPrimitive Data Types: Floating Point – float and double \n● Floating-point data types have the following ranges:\n---------------------------------------------------------\n| Float Length | Name or Type | Range                |\n---------------------------------------------------------\n| 32 bits      | float        | -2^31 to  2^31 - 1   |\n| 64 bits      | double       | -2^63 to  2^63 - 1   |\n---------------------------------------------------------    \n\n\nVariables\n● A variable is an item of data used to store the state of objects. \n● A variable has a: – data type \n● The data type indicates the type of value that the variable can hold. \n● The variable name must follow rules for identifiers.\n\nDeclaring and Initializing Variables \n● Declare a variable as follows: <data type>  <name> [=initial value];\n● Note: Values enclosed in <> are required values, while those values in \n[] are optional.\n\nDeclaring and Initializing Variables: Sample Program \n1 public class VariableSamples{     \n2 public static void main( String[] args ){        \n3 //declare a data type with variable name         \n4 // result and boolean data type         \n5 boolean result;          \n6 \n7 //declare a data type with variable name         \n8 // option and char data type         \n9 char option;          \n10 option = 'C'; //assign 'C' to option         \n11 \n12 //declare a data type with variable name         \n13 //grade, double data type and initialized          \n14 //to 0.0         \n15 double grade = 0.0;      \n16 } \n17 }  \n\nDeclaring and Initializing Variables: Coding Guidelines \n1. It always good to initialize your variables as you declare them. \n2. Use descriptive names for your variables. Like for example, \nif you want to have a variable that contains a grade\nfor a student, name it as, grade and not just some random letters you\nchoose.\n3. Declare one variable per line of code. For example, the variable \ndeclarations,double exam=0; double quiz=10; double grade = 0;   \nis preferred over the declaration, double exam=0, quiz=10, grade=0; \n\nOutputting Variable Data\n● In order to output the value of a certain variable, we can use \nthe following commands: \nSystem.out.println()  \nSystem.out.print()\n\nOutputting Variable Data: Sample Program \n1 public class OutputVariable { \n2     public static void main( String[] args ){ \n3         int value = 10; \n4         char x; \n5         x = ‘A’; \n6 \n7         System.out.println( value );\n8         System.out.println( “The value of x=“ + x ); \n9     } \n10 } The program will output the following text on screen:\n\n  10 The value of x=A    \n\n\nSystem.out.println()  vs. System.out.print() \n● System.out.println() – Appends a newline at the end of the data output\n● System.out.print() – Does not append newline at the end of the data \noutput\n\nSystem.out.println()  vs. System.out.print() Examples\nProgram 1:\nSystem.out.print(“Hello”);\nSystem.out.print(“World”);\noutput: HelloWorld\n\n\nProgram 2:\nSystem.out.println(“Hello”); \nSystem.out.println(“World”);\nOutput: Hello\n        World\n\nReference Variables vs. Primitive Variables \n● Two types of variables in Java: – Primitive Variables\n–Reference Variables\n● Primitive Variables – variables with primitive data types.\n– stores data in the actual memory location of where the variable is\n● Reference Variables – variables that stores the address in the memory \nlocation– points to another memory location where the actual data is \n– When you declare a variable of a certain class, you are actually\ndeclaring a reference variable to the object with that certain class.\n\nExample\n● Suppose we have two variables with data types int and String.\n int num = 10; String name = \"Hello\"  \n\n\nOperators\n● Different types of operators: – arithmetic operators \n– relational operators – logical operators – conditional operators\n● These operators follow a certain kind of precedence so that the \ncompiler will know which operator to evaluate first in case multiple \noperators are used in one statement.\n\nArithmetic Operators\n---------------------------------------------------------\n| Operator | Use        | Description                     |\n---------------------------------------------------------\n| +        | op1 + op2  | Adds op1 and op2                |\n| *        | op1 * op2  | Multiplies op1 by op2           |\n| /        | op1 / op2  | Divides op1 by op2              |\n| %        | op1 % op2  | Computes the remainder of       |\n|          |            | dividing op1 by op2             |\n| -        | op1 - op2  | Subtracts op2 from op1          |\n--------------------------------------------------------- \n\nArithmetic Operators: Sample Program \n1 public class ArithmeticDemo  { \n2     public static void main(String[] args){ \n3          //a few numbers \n4          int i = 37; \n5          int j = 42; \n6          double x = 27.475;\n7          double y = 7.22;\n8          System.out.println(\"Variable values...\"); \n9          System.out.println(\"    i = \" + i); \n10         System.out.println(\"    j = \" + j);\n11         System.out.println(\"    x = \" + x); \n12         System.out.println(\"    y = \" + y); \n           System.out.println(\"Adding...\"); \n13         System.out.println(\"    i + j = \" + (i + j)); \n14         System.out.println(\"    x + y = \" + (x + y));\n\n\nArithmetic Operators: Sample Program \n15         //subtracting numbers \n16          System.out.println(\"Subtracting...\"); \n17          System.out.println(\"    i - j = \" + (i – j)); \n18          System.out.println(\"    x - y = \" + (x – y)); \n19 \n20          //multiplying numbers \n21          System.out.println(\"Multiplying...\");\n22          System.out.println(\"    i * j = \" + (i * j)); \n23          System.out.println(\"    x * y = \" + (x * y)); \n24 \n25         //dividing numbers \n26          System.out.println(\"Dividing...\"); \n27          System.out.println(\"    i / j = \" + (i / j)); \n28          System.out.println(\"    x / y = \" + (x / y));\n\nArithmetic Operators: Sample Program\n29       //computing the remainder resulting from dividing \n30 // numbers \n31       System.out.println(\"Computing the remainder...\"); \n32       System.out.println(\"    i % j = \" + (i % j)); \n33       System.out.println(\"    x % y = \" + (x % y)); \n34 \n       //mixing types \n36       System.out.println(\"Mixing types...\"); \n37       System.out.println(\"    j + y = \" + (j + y)); \n38       System.out.println(\"    i * x = \" + (i * x)); \n39    }  \n40}  \n\nArithmetic Operators: Sample Program Output Variable values...     \n i = 37      j = 42      x = 27.475      y = 7.22  Adding...    \n i + j = 79      x + y = 34.695  Subtracting...    \n i - j = -5      x - y = 20.255  Multiplying...    \n i * j = 1554      x * y = 198.37  Dividing...    \n i / j = 0      x / y = 3.8054  Computing the remainder...   \n i % j = 37      x % y = 5.815  Mixing types...    \n j + y = 49.22      i * x = 1016.58\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         jScrollPane1.setViewportView(jTextArea1);
 
         javax.swing.GroupLayout jPanel25Layout = new javax.swing.GroupLayout(jPanel25);
@@ -671,11 +753,11 @@ public class LOGINPAGE extends javax.swing.JFrame {
                 .addGroup(jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel25Layout.createSequentialGroup()
                         .addComponent(jLabel18)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 717, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jButton7)
                         .addGap(24, 24, 24))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel25Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 885, Short.MAX_VALUE)
                         .addContainerGap())))
         );
         jPanel25Layout.setVerticalGroup(
@@ -685,8 +767,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
                     .addComponent(jLabel18)
                     .addComponent(jButton7))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 479, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
@@ -700,7 +781,7 @@ public class LOGINPAGE extends javax.swing.JFrame {
             .addGroup(jPanel15Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("Chap1", jPanel15);
@@ -719,14 +800,13 @@ public class LOGINPAGE extends javax.swing.JFrame {
             jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel26Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel19)
-                .addContainerGap(796, Short.MAX_VALUE))
+                .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel26Layout.setVerticalGroup(
             jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel26Layout.createSequentialGroup()
                 .addComponent(jLabel19)
-                .addGap(0, 3, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jButton10.setText("Back");
@@ -740,13 +820,11 @@ public class LOGINPAGE extends javax.swing.JFrame {
         jPanel23.setLayout(jPanel23Layout);
         jPanel23Layout.setHorizontalGroup(
             jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel23Layout.createSequentialGroup()
-                .addComponent(jPanel26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel23Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(780, Short.MAX_VALUE)
                 .addComponent(jButton10)
                 .addGap(70, 70, 70))
+            .addComponent(jPanel26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel23Layout.setVerticalGroup(
             jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -755,43 +833,222 @@ public class LOGINPAGE extends javax.swing.JFrame {
                 .addComponent(jPanel26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton10)
-                .addContainerGap(493, Short.MAX_VALUE))
+                .addContainerGap(480, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("chap2", jPanel23);
 
+        jPanel30.setBackground(new java.awt.Color(10, 51, 72));
+
+        jLabel20.setFont(new java.awt.Font("Felix Titling", 1, 36)); // NOI18N
+        jLabel20.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel20.setText("Board For Quiz");
+
+        jButton11.setText("Back");
+        jButton11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton11ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel30Layout = new javax.swing.GroupLayout(jPanel30);
+        jPanel30.setLayout(jPanel30Layout);
+        jPanel30Layout.setHorizontalGroup(
+            jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel30Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel20)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton11)
+                .addGap(21, 21, 21))
+        );
+        jPanel30Layout.setVerticalGroup(
+            jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(jLabel20)
+                .addComponent(jButton11))
+        );
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Username", "Score"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.Integer.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(jTable1);
+
+        javax.swing.GroupLayout jPanel29Layout = new javax.swing.GroupLayout(jPanel29);
+        jPanel29.setLayout(jPanel29Layout);
+        jPanel29Layout.setHorizontalGroup(
+            jPanel29Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel29Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 885, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel29Layout.setVerticalGroup(
+            jPanel29Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel29Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTabbedPane2.addTab("Bquiz", jPanel29);
+
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Username", "Score"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.Integer.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane3.setViewportView(jTable2);
+
+        jPanel34.setBackground(new java.awt.Color(10, 51, 72));
+
+        jLabel21.setFont(new java.awt.Font("Felix Titling", 1, 36)); // NOI18N
+        jLabel21.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel21.setText("Board For Identification");
+
+        jButton12.setText("Back");
+        jButton12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton12ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel34Layout = new javax.swing.GroupLayout(jPanel34);
+        jPanel34.setLayout(jPanel34Layout);
+        jPanel34Layout.setHorizontalGroup(
+            jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel34Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel21)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton12)
+                .addContainerGap())
+        );
+        jPanel34Layout.setVerticalGroup(
+            jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(jLabel21)
+                .addComponent(jButton12))
+        );
+
+        javax.swing.GroupLayout jPanel33Layout = new javax.swing.GroupLayout(jPanel33);
+        jPanel33.setLayout(jPanel33Layout);
+        jPanel33Layout.setHorizontalGroup(
+            jPanel33Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel34, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 905, Short.MAX_VALUE)
+        );
+        jPanel33Layout.setVerticalGroup(
+            jPanel33Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel33Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel34, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTabbedPane2.addTab("BIden", jPanel33);
+
+        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Username", "Score"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.Integer.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane4.setViewportView(jTable3);
+
+        jPanel36.setBackground(new java.awt.Color(10, 51, 72));
+
+        jLabel22.setFont(new java.awt.Font("Felix Titling", 1, 36)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel22.setText("Board For True or False");
+
+        jButton15.setText("Back");
+        jButton15.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton15ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel36Layout = new javax.swing.GroupLayout(jPanel36);
+        jPanel36.setLayout(jPanel36Layout);
+        jPanel36Layout.setHorizontalGroup(
+            jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel36Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel22)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton15)
+                .addContainerGap())
+        );
+        jPanel36Layout.setVerticalGroup(
+            jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(jLabel22)
+                .addComponent(jButton15))
+        );
+
+        javax.swing.GroupLayout jPanel35Layout = new javax.swing.GroupLayout(jPanel35);
+        jPanel35.setLayout(jPanel35Layout);
+        jPanel35Layout.setHorizontalGroup(
+            jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel36, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 905, Short.MAX_VALUE)
+        );
+        jPanel35Layout.setVerticalGroup(
+            jPanel35Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel35Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel36, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jTabbedPane2.addTab("tab12", jPanel35);
+
         jPanel2.add(jTabbedPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 50, 910, 600));
-
-        jToggleButton1.setBackground(new java.awt.Color(10, 51, 72));
-        jToggleButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jToggleButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/icons8-java-48 (1).png"))); // NOI18N
-        jToggleButton1.setText("JAVA");
-        jToggleButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jToggleButton1ActionPerformed(evt);
-            }
-        });
-        jPanel2.add(jToggleButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 170, 90, -1));
-
-        jToggleButton4.setBackground(new java.awt.Color(10, 51, 72));
-        jToggleButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jToggleButton4.setText("QUIZ");
-        jToggleButton4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jToggleButton4ActionPerformed(evt);
-            }
-        });
-        jPanel2.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 90, 30));
-
-        jToggleButton5.setBackground(new java.awt.Color(10, 51, 72));
-        jToggleButton5.setForeground(new java.awt.Color(255, 255, 255));
-        jToggleButton5.setText("SETTINGS");
-        jToggleButton5.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jToggleButton5ActionPerformed(evt);
-            }
-        });
-        jPanel2.add(jToggleButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 303, 90, 30));
 
         jLabel2.setForeground(new java.awt.Color(102, 255, 255));
         jLabel2.setText("DASHBOARD");
@@ -817,6 +1074,50 @@ public class LOGINPAGE extends javax.swing.JFrame {
         jLabel8.setText("YOUSCHOOL");
         jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 10, -1, -1));
 
+        jToggleButton2.setText("SCORES");
+        jToggleButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton2ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jToggleButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 10, 260, -1));
+
+        jRadioButton1.setBackground(new java.awt.Color(255, 255, 255));
+        jRadioButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jRadioButton1.setText("Board");
+        jRadioButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jRadioButton1ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 80, 30));
+
+        jButton16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/icons8-java-48 (1).png"))); // NOI18N
+        jButton16.setText("JAVA");
+        jButton16.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton16ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton16, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 170, 90, 40));
+
+        jButton17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/icons8-progress-30.png"))); // NOI18N
+        jButton17.setText("QUIZ");
+        jButton17.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton17ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton17, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 90, 40));
+
+        jButton18.setText("SETTINGS");
+        jButton18.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton18ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton18, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 90, 40));
+
         getContentPane().add(jPanel2);
         jPanel2.setBounds(0, 0, 1040, 700);
 
@@ -824,7 +1125,41 @@ public class LOGINPAGE extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
+    String searchText = jTextField1.getText();
+    int currentTab = jTabbedPane2.getSelectedIndex(); // Detect which tab is open
+
+    String sql = "";
+    javax.swing.JTable targetTable = null;
+
+    // Determine which table and JTable to use based on the selected tab
+    if (currentTab == 9) { // Multiple Choice Tab
+        sql = "SELECT USERNAME, SCORE FROM quiz WHERE USERNAME LIKE ?";
+        targetTable = jTable1;
+    } else if (currentTab == 10) { // Identification Tab
+        sql = "SELECT USERNAME, SCORE FROM identification WHERE USERNAME LIKE ?";
+        targetTable = jTable2;
+    } else if (currentTab == 11) { // True or False Tab
+        sql = "SELECT USERNAME, SCORE FROM `true or false` WHERE USERNAME LIKE ?";
+        targetTable = jTable3;
+    }
+
+    if (targetTable == null) return;
+
+    try {
+        Class.forName("com.mysql.jdbc.Driver");
+        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/youschool", "root", "");
+
+        PreparedStatement pst = con.prepareStatement(sql);
+        pst.setString(1, "%" + searchText + "%");
+        ResultSet rs = pst.executeQuery();
+
+        // Update the specific JTable for that tab
+        targetTable.setModel(DbUtils.resultSetToTableModel(rs));
+
+        con.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Search Error: " + e.getMessage());
+    }
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -844,27 +1179,9 @@ public class LOGINPAGE extends javax.swing.JFrame {
     }
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
-jTabbedPane2.setSelectedIndex(2);
-
-
-    }//GEN-LAST:event_jToggleButton1ActionPerformed
-
-    private void jToggleButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton4ActionPerformed
-jTabbedPane2.setSelectedIndex(0);
-    }//GEN-LAST:event_jToggleButton4ActionPerformed
-
-    private void jToggleButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton5ActionPerformed
-jTabbedPane2.setSelectedIndex(1);
-    }//GEN-LAST:event_jToggleButton5ActionPerformed
-
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         jTabbedPane2.setSelectedIndex(0);
     }//GEN-LAST:event_jButton2ActionPerformed
-
-    private void button6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button6ActionPerformed
-        jTabbedPane2.setSelectedIndex(6);        // TODO add your handling code here:
-    }//GEN-LAST:event_button6ActionPerformed
 
     private void button4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button4ActionPerformed
         jTabbedPane2.setSelectedIndex(3);
@@ -914,6 +1231,118 @@ jTabbedPane2.setSelectedIndex(1);
       jTabbedPane2.setSelectedIndex(2);
     }//GEN-LAST:event_jButton10ActionPerformed
 
+    private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
+        boolean isSelected = jToggleButton2.isSelected();
+
+        MC.setVisible(isSelected);
+        jButton13.setVisible(isSelected);
+        jButton14.setVisible(isSelected);
+    }//GEN-LAST:event_jToggleButton2ActionPerformed
+
+    private void jRadioButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton1ActionPerformed
+       boolean isSelected = jRadioButton1.isSelected();
+
+        jToggleButton2.setVisible(isSelected);  
+          
+
+        MC.setVisible(false);
+        jButton13.setVisible(false);
+        jButton14.setVisible(false);
+    }//GEN-LAST:event_jRadioButton1ActionPerformed
+
+    private void MCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MCActionPerformed
+       jTabbedPane2.setSelectedIndex(9);
+  
+    try {
+        // 1. Connection
+        Class.forName("com.mysql.jdbc.Driver");
+        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/youschool", "root", "");
+
+        // 2. Select the data
+        String sql = "SELECT USERNAME, SCORE FROM quiz";
+        PreparedStatement pst = con.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+
+        // 3. Set the result to the JTable
+        // Note: 'jTable1' should be the variable name of your JTable
+        jTable1.setModel(DbUtils.resultSetToTableModel(rs));
+
+        con.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Error loading table: " + e.getMessage());
+    }
+    
+    }//GEN-LAST:event_MCActionPerformed
+
+    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+       jTabbedPane2.setSelectedIndex(10);
+        try {
+        // 1. Connection
+        Class.forName("com.mysql.jdbc.Driver");
+        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/youschool", "root", "");
+
+        // 2. Select the data
+        String sql = "SELECT USERNAME, SCORE FROM identification";
+        PreparedStatement pst = con.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+
+        // 3. Set the result to the JTable
+        // Note: 'jTable1' should be the variable name of your JTable
+        jTable2.setModel(DbUtils.resultSetToTableModel(rs));
+
+        con.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Error loading table: " + e.getMessage());
+    }
+    }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton14ActionPerformed
+       jTabbedPane2.setSelectedIndex(11);
+        try {
+        // 1. Connection
+        Class.forName("com.mysql.jdbc.Driver");
+        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/youschool", "root", "");
+
+        // 2. Select the data
+        String sql = "SELECT USERNAME, SCORE FROM `true or false`";
+        PreparedStatement pst = con.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+
+        // 3. Set the result to the JTable
+        // Note: 'jTable1' should be the variable name of your JTable
+        jTable3.setModel(DbUtils.resultSetToTableModel(rs));
+
+        con.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Error loading table: " + e.getMessage());
+    }
+       
+    }//GEN-LAST:event_jButton14ActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+ jTabbedPane2.setSelectedIndex(0);        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton11ActionPerformed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+     jTabbedPane2.setSelectedIndex(0);    // TODO add your handling code here:
+    }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+ jTabbedPane2.setSelectedIndex(0);        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton15ActionPerformed
+
+    private void jButton16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton16ActionPerformed
+jTabbedPane2.setSelectedIndex(2);        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton16ActionPerformed
+
+    private void jButton17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton17ActionPerformed
+  jTabbedPane2.setSelectedIndex(0);        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton17ActionPerformed
+
+    private void jButton18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton18ActionPerformed
+        jTabbedPane2.setSelectedIndex(1);        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton18ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -950,14 +1379,22 @@ jTabbedPane2.setSelectedIndex(1);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton MC;
     private java.awt.Button button4;
     private java.awt.Button button5;
-    private java.awt.Button button6;
     private java.awt.Button button7;
     private java.awt.Button button8;
     private java.awt.Button button9;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
+    private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
+    private javax.swing.JButton jButton16;
+    private javax.swing.JButton jButton17;
+    private javax.swing.JButton jButton18;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -967,7 +1404,6 @@ jTabbedPane2.setSelectedIndex(1);
     private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
@@ -977,6 +1413,9 @@ jTabbedPane2.setSelectedIndex(1);
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -1005,7 +1444,15 @@ jTabbedPane2.setSelectedIndex(1);
     private javax.swing.JPanel jPanel26;
     private javax.swing.JPanel jPanel27;
     private javax.swing.JPanel jPanel28;
+    private javax.swing.JPanel jPanel29;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel30;
+    private javax.swing.JPanel jPanel31;
+    private javax.swing.JPanel jPanel32;
+    private javax.swing.JPanel jPanel33;
+    private javax.swing.JPanel jPanel34;
+    private javax.swing.JPanel jPanel35;
+    private javax.swing.JPanel jPanel36;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
@@ -1013,14 +1460,31 @@ jTabbedPane2.setSelectedIndex(1);
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JProgressBar jProgressBar1;
+    private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTabbedPane jTabbedPane2;
     private javax.swing.JPanel jTabbedPanel;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JTable jTable3;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JToggleButton jToggleButton1;
+    private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JToggleButton jToggleButton3;
-    private javax.swing.JToggleButton jToggleButton4;
-    private javax.swing.JToggleButton jToggleButton5;
     // End of variables declaration//GEN-END:variables
+
+    private void hideExtraButtons() {
+        MC.setVisible(false);
+    jButton13.setVisible(false);
+    jButton14.setVisible(false);
+    }
+
+    private void sd() {
+      jToggleButton2.setVisible(false);
+}
+
+
 }
